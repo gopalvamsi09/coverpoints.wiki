@@ -16,8 +16,9 @@ syntax:<br/>
 Coverpoints can be specified in various ways:
 
 * [coverpoints using value](https://github.com/gopalvamsi09/coverpoints/wiki/Home/_edit#coverpoints-using-value)
-* coverpoints using expression
+* [coverpoints using expression](https://github.com/gopalvamsi09/coverpoints/wiki/Home/_edit#coverpoints-using-expression)
 * coverpoints using function return value
+* coverpoints using part select
 
 # coverpoints using value
 
@@ -51,8 +52,17 @@ Output:
 
            Fig 1: Output for coverpoint using values.
 
+![image](https://user-images.githubusercontent.com/113415528/193575980-dec3d88d-8239-464a-878b-a4b6efc075ff.png)
+
+
+
+
+           Fig 2: Coverage report ucdb file          
+
 Git lab code link:
 
 Git lab output link:
 
 In above example, the value of 'a' is assigned each time by the array 'arr'. 'a' is the 4 bit number, so there are 16 possible values for 'a'. For 1st iteration one value is covered so coverage percentage is equal to (1/16)*100=6.25%. In 2nd iteration the value of 'a' is covered with two values so coverage percentage will be (2/16)*100=12.5%. In 3rd iteration the value of 'a' is covered with three values so coverage percentage will be (3/16)*100=18.75%. In 4th iteration the value of 'a' is covered with four values so coverage percentage will be (4/16)*100=25%. If same value is occurred more than once then system Verilog considered as it was covered and doesn't count on next time, it just ignored. 
+
+# coverpoints using expression
