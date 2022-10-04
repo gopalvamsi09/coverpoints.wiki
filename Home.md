@@ -1,6 +1,6 @@
 Welcome to the coverpoints wiki!
 # Coverpoints
-A covergroup can contain one or more coverpoints. Coverpoints specifies only integral value or integral expression. The coverpoint can be evaluated when covergroup is sampled. It can be optionally labeled with semicolon ':'. If coverpoint is labeled then system verilog gives the name of the coverpoint.
+A covergroup can contain one or more coverpoints. Coverpoints specifies only integral value or integral expression. The coverpoint can be evaluated when covergroup is sampled. It can be optionally labeled with semicolon ':'. If coverpoint is labeled then system verilog gives the name of the coverpoint. Each coverpoint will have bins. Bins are automatically created by the simulator or explicitly defined.
 
 syntax:<br/>
 // without label //<br/>
@@ -47,12 +47,14 @@ Output:
 
 
 
+![imageedit_1_3441847334](https://user-images.githubusercontent.com/113415528/193735925-7fa3a14d-6ca5-4904-bf64-7afd91257722.png)
 
-![image](https://user-images.githubusercontent.com/113415528/193570585-0533de75-a387-47f2-bb30-53294bf84895.png)
+
 
            Fig 1: Output for coverpoint using values.
 
-![image](https://user-images.githubusercontent.com/113415528/193575980-dec3d88d-8239-464a-878b-a4b6efc075ff.png)
+![imageedit_4_6832207354](https://user-images.githubusercontent.com/113415528/193736439-1a5085bc-0ff4-4bd1-b9b7-6f864fed0b19.png)
+
 
 
 
@@ -63,6 +65,6 @@ Git lab code link:
 
 Git lab output link:
 
-In above example, the value of 'a' is assigned each time by the array 'arr'. 'a' is the 4 bit number, so there are 16 possible values for 'a'. For 1st iteration one value is covered so coverage percentage is equal to (1/16)*100=6.25%. In 2nd iteration the value of 'a' is covered with two values so coverage percentage will be (2/16)*100=12.5%. In 3rd iteration the value of 'a' is covered with three values so coverage percentage will be (3/16)*100=18.75%. In 4th iteration the value of 'a' is covered with four values so coverage percentage will be (4/16)*100=25%. If same value is occurred more than once then system Verilog considered as it was covered and doesn't count on next time, it just ignored. 
+In above example, the value of 'a' is assigned each time by the array 'arr'. 'a' is the 4 bit number, so there are 16 possible values for 'a'. For 1st iteration one value is covered so coverage percentage is equal to (1/16)*100=6.25%. In 2nd iteration the value of 'a' is covered with two values so coverage percentage will be (2/16)*100=12.5%. In 3rd iteration the value of 'a' is covered with three values so coverage percentage will be (3/16)*100=18.75%. In 4th iteration the value of 'a' is covered with four values so coverage percentage will be (4/16)*100=25%. Here bins are not specified so the system verilog automatically created bins 'auto bins' for the coverpoint. If same value is occurred more than once then system Verilog considered as it was covered and doesn't count on next time, it just ignored. 
 
 # coverpoints using expression
