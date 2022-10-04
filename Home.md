@@ -74,8 +74,8 @@ In coverpoints, the coverpoint can be specified with the integral arithmetic exp
 **Code snippet**:
 
 ```
-   bit [2:0] a;
-   bit [3:0] b;
+   bit [1:0] a;
+   bit [2:0] b;
 
 covergroup cg;
   a1:coverpoint a;
@@ -99,6 +99,29 @@ end
 Here the coverpoint axb is specified using the arithmetic expression.
 
 **Output:**
+
+![imageedit_5_8366420681](https://user-images.githubusercontent.com/113415528/193751135-55957e88-7e19-47b3-91ad-948419a919f0.png)
+
+
+
+
+         Fig 3 : Output for coverpoint using expression
+
+![imageedit_6_3658649964](https://user-images.githubusercontent.com/113415528/193751167-3ecac444-e941-485d-ad73-1048c02ccad3.png)
+
+
+        Fig 4 : Coverage report
+
+**Git lab code link:**
+
+**Git lab output link:**
+
+
+
+
+
+
+
 
 
 
