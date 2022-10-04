@@ -118,7 +118,11 @@ Here the coverpoint axb is specified using the arithmetic expression.
 
 In this example, the coverpoint axb is calculated and the number of bits for a x b is equal to the maximum of number of bits of a & b. Here 'a' has 2 bits and 'b' has 3 bits, therefore a x b is 3 bit number. So, for a x b there will be 2^3=8 automatic bins are created. If a x b has more than 3 bits it considered only 3 bits from LSB. Therefore in coverage report the automatic bins for a x b is 8 and one is uncovered. The coverage percentage of a,b and a x b are 75,87.5 and 87.5 respectively, so total coverage percentage will be the average of individual coverages i.e., 83.3%.
 
+# coverpoints using function return value
 
+Coverpoints can be specified using function call and return type must be integral value.
+
+**code snippet:**
 
 
 
