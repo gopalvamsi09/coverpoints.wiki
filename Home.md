@@ -229,7 +229,7 @@ end
 
                         Fig 8: coverage report for part select
 
-In part select can check the coverage 
+In part select we can check the coverage of the selected part of the packed array. Based on the number of bits selected there are 2^n auto bins are created and checks the coverage of the 2^n possible values.
 
 
 
