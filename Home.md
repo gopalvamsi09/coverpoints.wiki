@@ -131,9 +131,60 @@ Coverpoints can be specified using function call and return type must be integra
 
 **code snippet:**
 
+```
+function bit[3:0] sum(int a, int b);
+  int c;
+  c=a+b;
+  return c;
+endfunction
+
+module func_return_value();
+class val;
+  randc bit [1:0]a;
+  randc bit [1:0]b;
+endclass
+
+int addition;
+
+covergroup cg;
+  a: coverpoint v.a;
+  b: coverpoint v.b;
+  func: coverpoint sum(v.a,v.b);
+endgroup
+
+val v;
+cg cg_inst;
+
+initial begin
+  v=new();
+  cg_inst=new();
+
+  repeat(5) begin
+    void'(v.randomize());
+
+    addition=sum(v.a,v.b);
+    cg_inst.sample();
+    $display("a = %d, b = %d; add = %d",v.a,v.b,addition);
+    $display("\tcoverage %%=%0.2f",cg_inst.get_inst_coverage());
+  end
+end
+```
+**output:**
 
 
 
+![imageedit_7_3629398804](https://user-images.githubusercontent.com/113415528/193778745-c13c51eb-f157-4ff6-8a29-d3b4abbb0b5f.png)
+
+                        Fig 5: output for coverpoint using function call.
+
+
+
+
+![imageedit_8_7492486063](https://user-images.githubusercontent.com/113415528/193780375-14357b05-1f85-45a6-a0eb-2f2a7b0ebc87.png)
+
+                       Fig 6: coverage report
+
+In this example the coverpoint is specified using the function call sum(). The return value of the function is accessing by the coverpoint func and will calculate the coverage percentage of the function call whenever covergroup is sampled. 
 
 
 
