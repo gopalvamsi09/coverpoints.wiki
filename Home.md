@@ -22,7 +22,7 @@ A covergroup can contain one or more coverpoints. Coverpoints specifies only int
 
 # coverpoints using value
 
-**Example:**
+**Code Snippet**
 
               bit [3:0] a;
               bit [3:0] arr[4]='{2,5,0,12};
