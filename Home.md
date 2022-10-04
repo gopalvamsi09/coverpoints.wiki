@@ -184,7 +184,53 @@ end
 
                        Fig 6: coverage report
 
-In this example the coverpoint is specified using the function call sum(). The return value of the function is accessing by the coverpoint func and will calculate the coverage percentage of the function call whenever covergroup is sampled. 
+In this example the coverpoint is specified using the function call sum(). The return value of the function is accessing by the coverpoint func and will calculate the coverage percentage of the function call whenever covergroup is sampled.
+
+# coverpoints using part select
+
+coverpoints can be specified by selecting part of the variable like addr[31:4].
+
+**syntax:**
+`cover_part: coverpoint addr[31:4];`
+
+**code snippet:**
+```
+bit [2:0] a;
+
+covergroup cg;
+  a1:coverpoint a[1:0];
+  a2:coverpoint a[0];
+  a3:coverpoint a[2:1];
+endgroup
+
+cg cg_inst;
+
+initial begin
+  cg_inst=new();
+  for(int i=0;i<5;i++) begin
+    a=$random;
+    cg_inst.sample();
+    $display("a=%d a1=%b a2=%b a3=%b",a,a[1:0],a[0],a[2:1]);
+    $display("\tcoverage %%=%0.2f",cg_inst.get_coverage());
+  end
+end
+```
+**output:**
+
+
+
+![imageedit_9_2213154795](https://user-images.githubusercontent.com/113415528/193787111-04e53f44-e330-4720-b41c-a1c56f97cf60.png)
+
+                        Fig 7: output for coverpoint using part select
+
+
+
+![imageedit_10_6863213851](https://user-images.githubusercontent.com/113415528/193787632-371ac42b-b3eb-44dd-8e4e-d165147aaaa1.png)
+
+                        Fig 8: coverage report for part select
+
+In part select can check the coverage 
+
 
 
 
