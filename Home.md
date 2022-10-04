@@ -17,7 +17,7 @@ A covergroup can contain one or more coverpoints. Coverpoints specifies only int
 
 * [coverpoints using value](https://github.com/gopalvamsi09/coverpoints/wiki#coverpoints-using-value)
 * [coverpoints using expression](https://github.com/gopalvamsi09/coverpoints/wiki#coverpoints-using-expression)
-* coverpoints using function return value
+* [coverpoints using function return value](https://github.com/gopalvamsi09/coverpoints/wiki#coverpoints-using-function-return-value)
 * coverpoints using part select
 
 # coverpoints using value<br/>
