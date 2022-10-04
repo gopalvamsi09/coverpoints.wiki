@@ -51,7 +51,7 @@ Here in the covergroup 'cg' coverpoint a1 is specified with the value 'a'.
 
 
 
-           Fig 1: Output for coverpoint using values.
+                            Fig 1: Output for coverpoint using values.
 
 ![imageedit_4_6832207354](https://user-images.githubusercontent.com/113415528/193736439-1a5085bc-0ff4-4bd1-b9b7-6f864fed0b19.png)
 
@@ -59,7 +59,7 @@ Here in the covergroup 'cg' coverpoint a1 is specified with the value 'a'.
 
 
 
-           Fig 2: Coverage report ucdb file          
+                           Fig 2: Coverage report ucdb file          
 
 **Git lab code link:**
 
@@ -105,18 +105,18 @@ Here the coverpoint axb is specified using the arithmetic expression.
 
 
 
-         Fig 3 : Output for coverpoint using expression
+                          Fig 3 : Output for coverpoint using expression
 
 ![imageedit_6_3658649964](https://user-images.githubusercontent.com/113415528/193751167-3ecac444-e941-485d-ad73-1048c02ccad3.png)
 
 
-        Fig 4 : Coverage report
+                         Fig 4 : Coverage report
 
 **Git lab code link:**
 
 **Git lab output link:**
 
-
+In this example, the coverpoint axb is calculated and the number of bits for a x b is equal to the maximum of number of bits of a & b. Here 'a' has 2 bits and 'b' has 3 bits, therefore a x b is 3 bit number. So, for a x b there will be 2^3=8 automatic bins are created. If a x b has more than 3 bits it considered only 3 bits from LSB. Therefore in coverage report the automatic bins for a x b is 8 and one is uncovered. The coverage percentage of a,b and a x b are 75,87.5 and 87.5 respectively, so total coverage percentage will be the average of individual coverages i.e., 83.3%.
 
 
 
