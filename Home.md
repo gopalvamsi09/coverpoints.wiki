@@ -20,9 +20,11 @@ A covergroup can contain one or more coverpoints. Coverpoints specifies only int
 * coverpoints using function return value
 * coverpoints using part select
 
-# coverpoints using value
+# coverpoints using value<br/>
+**syntax:**
+`cover_value: coverpoint:value_name;`
 
-**Code Snippet**
+**code snippet:**
 
               bit [3:0] a;
               bit [3:0] arr[4]='{2,5,0,12};
@@ -67,7 +69,9 @@ Here in the covergroup 'cg' coverpoint a1 is specified with the value 'a'.
 
 In above example, the value of 'a' is assigned each time by the array 'arr'. 'a' is the 4 bit number, so there are 16 possible values for 'a'. For 1st iteration one value is covered so coverage percentage is equal to (1/16)*100=6.25%. In 2nd iteration the value of 'a' is covered with two values so coverage percentage will be (2/16)*100=12.5%. In 3rd iteration the value of 'a' is covered with three values so coverage percentage will be (3/16)*100=18.75%. In 4th iteration the value of 'a' is covered with four values so coverage percentage will be (4/16)*100=25%. Here bins are not specified so the system verilog automatically created bins 'auto bins' for the coverpoint. If same value is occurred more than once then system Verilog considered as it was covered and doesn't count on next time, it just ignored. 
 
-# coverpoints using expression
+# coverpoints using expression<br/>
+**syntax:**
+`cover_exp: coverpoint:expression;`
 
 In coverpoints, the coverpoint can be specified with the integral arithmetic expression.
 
@@ -121,6 +125,9 @@ In this example, the coverpoint axb is calculated and the number of bits for a x
 # coverpoints using function return value
 
 Coverpoints can be specified using function call and return type must be integral value.
+
+**syntax:**
+`cover_func:coverpoint func_call();`
 
 **code snippet:**
 
