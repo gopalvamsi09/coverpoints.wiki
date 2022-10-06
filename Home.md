@@ -169,6 +169,8 @@ initial begin
   end
 end
 ```
+Here the function func is calling inside the covergroup whenever the covergroup is sampled and then calculates the coverage percentage of the coverpoint func.
+
 **output:**
 
 
