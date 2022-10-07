@@ -4,13 +4,13 @@ A covergroup can contain one or more coverpoints. Coverpoints specifies only int
 
 **syntax:**<br/>
 // without label name //<br/>
-`covergroup cg;`<br/>
-`coverpoint: var1;`<br/>
+`covergroup covergroup_name;`<br/>
+`coverpoint: variable_name;`<br/>
 `endgroup`
 
 // with label name//<br/>
-`covergroup cg;`<br/>
-`label_name: coverpoint: var1;`<br/>
+`covergroup covergroup_name;`<br/>
+`label_name: coverpoint: variable _name;`<br/>
 `endgroup`
 
 **Coverpoints can be specified in various ways:**
