@@ -3,14 +3,14 @@ Welcome to the coverpoints wiki!
 A covergroup can contain one or more coverpoints. Coverpoints specifies only integral value or integral expression. The coverpoint can be evaluated when covergroup is sampled. It can be optionally labeled with semicolon ':'. If coverpoint is labeled then system verilog gives the name of the coverpoint. Each coverpoint will have bins. Bins are automatically created by the simulator or explicitly defined.
 
 **syntax:**<br/>
-// without label //<br/>
+// without label name //<br/>
 `covergroup cg;`<br/>
 `coverpoint: var1;`<br/>
 `endgroup`
 
-// with label //<br/>
+// with label name//<br/>
 `covergroup cg;`<br/>
-`label: coverpoint: var1;`<br/>
+`label_name: coverpoint: var1;`<br/>
 `endgroup`
 
 **Coverpoints can be specified in various ways:**
@@ -29,11 +29,11 @@ A covergroup can contain one or more coverpoints. Coverpoints specifies only int
               bit [3:0] a;
               bit [3:0] arr[4]='{2,5,0,12};
 
-              covergroup cg;
-                 a1:coverpoint a;
+              covergroup cg; //creating covergroup cg
+                 a1:coverpoint a; //declaring coverpoint a1
               endgroup
  
-              cg cg_inst;
+              cg cg_inst; //instantiating covergroup cg 
  
               initial begin
                  cg_inst = new();
@@ -43,7 +43,7 @@ A covergroup can contain one or more coverpoints. Coverpoints specifies only int
                      $display("a=%d coverage %%=%0.2f",a,cg_inst.get_inst_coverage());
                  end
               end
-Here in the covergroup 'cg' coverpoint a1 is specified with the value 'a'.
+Here in the covergroup 'cg' coverpoint a1 is specified with the value 'a'.The value of 'a' is assigned each time by the array 'arr'. 'a' is the 4 bit number, so there are 16 possible values for 'a'.
 
 **Output:**
 
@@ -67,7 +67,7 @@ Here in the covergroup 'cg' coverpoint a1 is specified with the value 'a'.
 
 **Git lab output link:**
 
-In above example, the value of 'a' is assigned each time by the array 'arr'. 'a' is the 4 bit number, so there are 16 possible values for 'a'. For 1st iteration one value is covered so coverage percentage is equal to (1/16)*100=6.25%. In 2nd iteration the value of 'a' is covered with two values so coverage percentage will be (2/16)*100=12.5%. In 3rd iteration the value of 'a' is covered with three values so coverage percentage will be (3/16)*100=18.75%. In 4th iteration the value of 'a' is covered with four values so coverage percentage will be (4/16)*100=25%. Here bins are not specified so the system verilog automatically created bins 'auto bins' for the coverpoint. If same value is occurred more than once then system Verilog considered as it was covered and doesn't count on next time, it just ignored. 
+In above example, for 1st iteration one value is covered so coverage percentage is equal to (1/16)*100=6.25%. In 2nd iteration the value of 'a' is covered with two values so coverage percentage will be (2/16)*100=12.5%. In 3rd iteration the value of 'a' is covered with three values so coverage percentage will be (3/16)*100=18.75%. In 4th iteration the value of 'a' is covered with four values so coverage percentage will be (4/16)*100=25%. Here bins are not specified so the system verilog automatically created bins 'auto bins' for the coverpoint. If same value is occurred more than once then system Verilog considered as it was covered and doesn't count on next time, it just ignored. 
 
 # coverpoints using expression<br/>
 **syntax:**
@@ -100,7 +100,7 @@ initial begin
   end
 end
 ```
-Here the coverpoint axb is specified using the arithmetic expression.
+Here the coverpoint axb is specified using the arithmetic expression. The coverpoint axb is calculated and the number of bits for a x b is equal to the maximum of number of bits of a & b.
 
 **Output:**
 
@@ -120,7 +120,7 @@ Here the coverpoint axb is specified using the arithmetic expression.
 
 **Git lab output link:**
 
-In this example, the coverpoint axb is calculated and the number of bits for a x b is equal to the maximum of number of bits of a & b. Here 'a' has 2 bits and 'b' has 3 bits, therefore a x b is 3 bit number. So, for a x b there will be 2^3=8 automatic bins are created. If a x b has more than 3 bits it considered only 3 bits from LSB. Therefore in coverage report the automatic bins for a x b is 8 and one is uncovered. The coverage percentage of a,b and a x b are 75,87.5 and 87.5 respectively, so total coverage percentage will be the average of individual coverages i.e., 83.3%.
+Here 'a' has 2 bits and 'b' has 3 bits, therefore a x b is 3 bit number. So, for a x b there will be 2^3=8 automatic bins are created. If a x b has more than 3 bits it considered only 3 bits from LSB. Therefore in coverage report the automatic bins for a x b is 8 and one is uncovered. The coverage percentage of a,b and a x b are 75, 87.5 and 87.5 respectively, so total coverage percentage will be the average of individual coverages i.e., 83.3%.
 
 # coverpoints using function return value
 
@@ -186,7 +186,7 @@ Here the function func is calling inside the covergroup whenever the covergroup 
 
                        Fig 6: coverage report
 
-In this example the coverpoint is specified using the function call sum(). The return value of the function is accessing by the coverpoint func and will calculate the coverage percentage of the function call whenever covergroup is sampled.
+In this example the coverpoint is specified using the function call sum(). The return value of the function has 4 bits, therefore the maximum number of possible values will be 2^4=16.The coverpoint func will calculate the coverage percentage of the function call whenever covergroup is sampled.
 
 # coverpoints using part select
 
@@ -217,6 +217,9 @@ initial begin
   end
 end
 ```
+
+In part select we can check the coverage of the selected part of the variable. Based on the number of bits selected there are 2^n auto bins are created and checks the coverage of the 2^n possible values.
+
 **output:**
 
 
@@ -231,9 +234,6 @@ end
 
                         Fig 8: coverage report for part select
 
-In part select we can check the coverage of the selected part of the packed array. Based on the number of bits selected there are 2^n auto bins are created and checks the coverage of the 2^n possible values.
 
-
-
-
+In coverpoint a1, the bits are selected the last 2 bits of 'a' from LSB. So for coverpoint a1 has 2^2=4 possible values. For coverpoint a2, the a[0] bit is selected, therefore a2 has 2^1=2 possible values. For coverpoint a3, the 2 bits are selected from the MSB, therefore it has 4 possible values. Based on the values covered by each covergroup the coverage percentage will be calulated.
 
