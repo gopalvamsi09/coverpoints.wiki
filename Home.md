@@ -38,8 +38,8 @@ A covergroup can contain one or more coverpoints. Coverpoints specifies only int
               initial begin
                  cg_inst = new();
                  foreach(arr[i]) begin
-                     a=arr[i];
-                     cg_inst.sample();
+                     a=arr[i]; //assigning array values to a
+                     cg_inst.sample(); //sampling the covergroup cg
                      $display("a=%d coverage %%=%0.2f",a,cg_inst.get_inst_coverage());
                  end
               end
@@ -81,21 +81,21 @@ In coverpoints, the coverpoint can be specified with the integral arithmetic exp
    bit [1:0] a;
    bit [2:0] b;
 
-covergroup cg;
-  a1:coverpoint a;
-  b1:coverpoint b;
-  axb:coverpoint a*b;
+covergroup cg; //created covergroup cg
+  a1:coverpoint a; //declaring coverpoint a1
+  b1:coverpoint b; //declaring coverpoint b1
+  axb:coverpoint a*b; //declaring coverpoint axb
 endgroup:cg
 
-cg cg_inst;
+cg cg_inst; //covergroup instantiating
 
 initial begin
   cg_inst = new();
 
   repeat(10) begin
-    a=$random;
-    b=$random;
-    cg_inst.sample();
+    a=$random; //assigning random values to a
+    b=$random; //assigning random values to b
+    cg_inst.sample(); //sampling the covergroup cg
     $display("a=%d b=%d axb=%d coverage %%=%0.2f",a,b,a*b,cg_inst.get_inst_coverage());
   end
 end
@@ -132,38 +132,38 @@ Coverpoints can be specified using function call and return type must be integra
 **code snippet:**
 
 ```
-function bit[3:0] sum(int a, int b);
+function bit[3:0] sum(int a, int b); //declaring function
   int c;
   c=a+b;
-  return c;
+  return c; //returning the sum value
 endfunction
 
 module func_return_value();
-class val;
+class val; //declaring class val
   randc bit [1:0]a;
   randc bit [1:0]b;
 endclass
 
 int addition;
 
-covergroup cg;
+covergroup cg; //created covergroup cg
   a: coverpoint v.a;
   b: coverpoint v.b;
-  func: coverpoint sum(v.a,v.b);
+  func: coverpoint sum(v.a,v.b); //called the function in covergroup
 endgroup
 
 val v;
-cg cg_inst;
+cg cg_inst; //instatiated covergroup cg
 
 initial begin
   v=new();
   cg_inst=new();
 
   repeat(5) begin
-    void'(v.randomize());
+    void'(v.randomize()); //randomizing the class variables
 
-    addition=sum(v.a,v.b);
-    cg_inst.sample();
+    addition=sum(v.a,v.b); //storing function return value in addition variable
+    cg_inst.sample(); //sampling the covergreoup cg
     $display("a = %d, b = %d; add = %d",v.a,v.b,addition);
     $display("\tcoverage %%=%0.2f",cg_inst.get_inst_coverage());
   end
@@ -199,19 +199,19 @@ coverpoints can be specified by selecting part of the variable like addr[31:4].
 ```
 bit [2:0] a;
 
-covergroup cg;
-  a1:coverpoint a[1:0];
-  a2:coverpoint a[0];
-  a3:coverpoint a[2:1];
+covergroup cg; //created covergroup cg
+  a1:coverpoint a[1:0]; //declaring coverpoint a1 with 'a' has 2 bits from LSB
+  a2:coverpoint a[0];  //declaring coverpoint a2 only with LSB
+  a3:coverpoint a[2:1]; //declaring coverpoint a3 with 'a' has 2 bits from MSB
 endgroup
 
-cg cg_inst;
+cg cg_inst; //covergroup cg instance
 
 initial begin
   cg_inst=new();
   for(int i=0;i<5;i++) begin
-    a=$random;
-    cg_inst.sample();
+    a=$random; //assigining random values to a
+    cg_inst.sample(); //sampling the covergroup
     $display("a=%d a1=%b a2=%b a3=%b",a,a[1:0],a[0],a[2:1]);
     $display("\tcoverage %%=%0.2f",cg_inst.get_coverage());
   end
