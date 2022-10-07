@@ -5,7 +5,7 @@ A covergroup can contain one or more coverpoints. Coverpoints specifies only int
 **syntax:**<br/>
 // without label name //<br/>
 `covergroup covergroup_name;`<br/>
-`coverpoint: variable_name;`<br/>
+  `coverpoint: variable_name;`<br/>
 `endgroup`
 
 // with label name//<br/>
